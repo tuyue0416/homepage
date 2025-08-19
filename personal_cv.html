@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TuYue</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      color: #222;
+      background: linear-gradient(to right, #f2f2f2 0%, #f2f2f2 15%, #fff 15%, #fff 85%, #f2f2f2 85%, #f2f2f2 100%);
+    }
+    .content-wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+      min-height: 100vh;
+      box-shadow: 0 0 20px rgba(0,0,0,0.04);
+      background: transparent;
+    }
+    .header {
+      text-align: left;
+      padding: 20px;
+      margin-left: 20%;
+      padding: 40px 20px 10px 20px;
+    }
+    .header h1 {
+      font-size: 2.5em;
+      margin: 0;
+      font-weight: bold;
+    }
+    .header h2 {
+      font-size: 1.5em;
+      margin: 10px 0 0 0;
+      font-weight: normal;
+      color: #555;
+    }
+    .header .subtitle {
+      font-size: 1em;
+      color: #888;
+      margin-top: 10px;
+    }
+    .main {
+      display: flex;
+      flex-wrap: wrap;
+      max-width: 900px;
+      margin: 30px auto;
+      gap: auto;
+    }
+    .photo {
+      flex: 1 1 220px;
+      min-width: 220px;
+      max-width: 300px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .photo img {
+      width: 220px;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .intro {
+      flex: 2 1 350px;
+      min-width: 300px;
+    }
+    .intro p {
+      font-size: 1.1em;
+      line-height: 1.7;
+      margin-top: 0;
+    }
+    .section {
+      max-width: 900px;
+      margin: 0 auto 0 auto;
+      padding: 0 20px;
+    }
+    .section h3 {
+      font-size: 1.3em;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 6px;
+      margin-bottom: 5px;
+      color: #333;
+    }
+    .section ul {
+      padding-left: 20px;
+    }
+    .section li {
+      margin-bottom: 10px;
+      font-size: 1em;
+    }
+  </style>
+</head>
+<script>
+  function updateStyles() {
+    const width = window.innerWidth;
+    let bg;
+    let maxContentWidth;
+    if (width < 600) {
+      bg = '#fff';
+      maxContentWidth = '100%';
+    } else if (width < 900) {
+      bg = 'linear-gradient(to right, #f2f2f2 0%, #fff 10%, #fff 90%, #f2f2f2 100%)';
+      maxContentWidth = '98%';
+    } else {
+      bg = 'linear-gradient(to right, #f2f2f2 0%, #f2f2f2 15%, #fff 15%, #fff 85%, #f2f2f2 85%, #f2f2f2 100%)';
+      maxContentWidth = '900px';
+    }
+    document.body.style.background = bg;
+    const wrappers = document.querySelectorAll('.content-wrapper, .main, .section');
+    wrappers.forEach(el => {
+      el.style.maxWidth = maxContentWidth;
+    });
+  }
+  window.addEventListener('resize', updateStyles);
+  window.addEventListener('DOMContentLoaded', updateStyles);
+</script>
+<body>
+  <style>
+    body, .header h1, .header h2, .header .subtitle, .main, .intro, .section, .section h3, .section ul, .section li {
+      font-family: 'Times New Roman', Times, serif !important;
+    }
+  </style>
+  <div class="header">
+    <h1 style="font-family: Times New Roman, Times, serif;">
+      Tu Yue(<span style="font-family: 'KaiTi', '楷体', STKaiti, serif;">涂悦</span>)
+    </h1>
+    <div class="subtitle" style="color: #222;">The Hong Kong Polytechnic University (PolyU), Hung Hom, Kowloon, Hong Kong</div>
+    <div class="subtitle" style="color: #222;">
+      yue-ty.tu@polyu.edu.hk; [
+      <a href="https://scholar.google.com/citations?user=2qisAQIAAAAJ&hl=en" target="_blank" style="color: #f09f9f; text-decoration: underline;">Google Scholar</a>
+      ]; [
+      <a href="https://github.com/tuyue0416" target="_blank" style="color: #f09f9f; text-decoration: underline;">Github</a>
+      ]
+    </div>
+  </div>
+  <div class="main">
+    <div class="photo">
+      <img src="your-photo.jpg" alt="Tu Yue's Life Photo">
+    </div>
+    <div class="intro">
+      <p>Dr. Tu is a postdoctoral researcher in the Department of Health Technology and Informatics at The Hong Kong Polytechnic University, supervised by Prof. Weixiong Zhang. He earned his Ph.D. in Computer Application Technology from Northeastern University. His research focuses on AI-driven medical image analysis for the diagnosis and prognosis of brain disorders, particularly Alzheimer’s disease and depression. He has extensive experience in functional and structural MRI analysis, computer-aided diagnosis, biomarker discovery, and neural network optimization.</p>
+    </div>
+    <div class="intro" style="margin-left: 30px;">
+      <p>During his Ph.D., Dr. Tu conducted research on neurodegenerative diseases, developing algorithms for complex medical data mining and multimodal brain imaging reconstruction. His current work integrates deep learning, pattern recognition, and multi-omics data with multimodal neuroimaging to enhance early detection, characterize disease progression, and uncover the neurological mechanisms underlying mental disorders, with the overarching aim of advancing precision medicine through translational neuroscience.</p>
+    </div>
+    <div class="section" style="margin-bottom: 0;">
+    <h3 style="color: #0d0c0c; font-weight: bold;">Publications</h3>
+    <ul>
+      <li>Tu Y, Lin S, Qiao J, Hao K, and Zhuang Y. A novel dual-branch Alzheimer’s disease diagnostic model based on distinguishing atrophic patch localization[J]. <i>Applied Intelligence</i>, 2024, 54 (19): 9067-9087. (IF=5.3) </li>
+      <li>Tu Y, Lin S, Qiao J, Zhuang Y, Wang Z, and Wang D. Multimodal fusion diagnosis of Alzheimer’s disease based on FDG-PET generation[J]. <i>Biomedical Signal Processing and Control</i>, 2024, 89: 105709. (IF=5.1)</li>
+      <li>Tu Y, Lin S, Qiao J, Zhang P, and Hao K. Diagnosis of Alzheimer’s Disease Based on Accelerated Mirror Descent Optimization and a Three-Dimensional Aggregated Residual Network[J]. <i>Sensors</i>, 2023, 23(21): 8708. (IF=3.9)</li>
+      <li>Tu Y, Lin S, Qiao J, Zhang P, and Zhuang Y. Alzheimer’s disease diagnosis via multimodal feature fusion[J].<i> Computers in Biology and Medicine</i>, 2022, 148: 105901. (IF=7.7)</li>
+      <li>Tu Y, Lin S, Qiao J, and Liu B. Deep traffic congestion prediction model based on road segment grouping[J].<i>Applied Intelligence</i>, 2021, 51: 8519-8541. (IF=5.3)</li>
+      <li>Li S, Lin S, Tu Y, Qiao J, and Hao K. Unified Multi-protocol MRI for Alzheimer’s Disease Diagnosis: Dual-decoder Adversarial Autoencoder and Ensemble Residual Shrinkage Attention Network[J]. <i>Biomedical Signal Processing and Control</i>, 2025, 105: 107660. (IF=5.1)</li>
+      <li>Hao K, Lin S, Qiao J, and Tu Y. A generalized pooling for brain tumor segmentation[J]. <i>IEEE Access</i>, 2021, 9: 159283-159290. (IF=3.9)</li>
+      <li>Zhang P, Lin S, Qiao J, and Tu Y. Diagnosis of Alzheimer’s disease with ensemble learning classifier and 3D convolutional neural network[J]. <i>Sensors</i>, 2021, 21(22): 7634. (IF=3.9)</li>
+      <li>Lin S, Li C, Qiao J, and Tu Y. A Deep Learning Object Tracking Method Based on Feature Map Segmentation and Adaptive Fusion: China, CN112330719A[P], 2021.05.</li>
+      <li>Lin S, Cui C, Qiao J, Tu Y, and Zhang Z. A Time-Aware Movie Recommendation Method based on Fitting Structural Rating Prediction Functions: China, CN111125428B[P], 2021.11.</li>
+    </ul>
+    </div>
+  <div class="section" style="margin-bottom: 0;">
+    <h3 style="color: #0d0c0c; font-weight: bold;">Projects</h3>
+    <ul>
+      <li>Assistant for graduate courses “Deep Learning” (Year 2018) and “Parallel Programming” (Years 2021, 2023), responsible for overseeing student assignments and related tasks.</li>
+      <li>Undergraduate course assistant for “Operating Systems” (Years 2021, 2023), responsible for managing student assignments, laboratory reports, and grading examinations..</li>
+      <li>Assisted in code examination during undergraduate and graduate thesis defenses for expert reviewers. (Years 2021~2023).</li>
+    </ul>
+  </div>
+  <div class="section" style="margin-bottom: 0;">
+    <h3 style="color: #0d0c0c; font-weight: bold;" >Peer review for journals</h3>
+    <ul>
+      <li>Contributed as a peer reviewer for several international academic journals, including <i>Biomedical Signal Processing and Control</i>, <i>IEEE Access</i>, <i>Frontiers in Computer Science</i>, <i>Journal of Electronic Imaging</i>, <i>Clinical Medicine</i>, <i>Journal of Clinical Nephrology</i> and <i>American Journal of Biomedical and Research</i>, with a cumulative review count of several dozen manuscripts</li>
+    </ul>
+  </div>
+</body>
+</html>
