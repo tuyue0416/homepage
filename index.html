@@ -1,184 +1,317 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>TuYue</title>
-  <style>
-    html, body {
-      height: 100%;
-      margin: 0;
-      padding: 0;
-    }
-    body {
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      font-family: Arial, sans-serif;
-      color: #222;
-      background: linear-gradient(to right, #f2f2f2 0%, #f2f2f2 15%, #fff 15%, #fff 85%, #f2f2f2 85%, #f2f2f2 100%);
-    }
-    .content-wrapper {
-      max-width: 900px;
-      margin: 0 auto;
-      min-height: 100vh;
-      box-shadow: 0 0 20px rgba(0,0,0,0.04);
-      background: transparent;
-    }
-    .header {
-      text-align: left;
-      padding: 20px;
-      margin-left: 20%;
-      padding: 40px 20px 10px 20px;
-    }
-    .header h1 {
-      font-size: 2.5em;
-      margin: 0;
-      font-weight: bold;
-    }
-    .header h2 {
-      font-size: 1.5em;
-      margin: 10px 0 0 0;
-      font-weight: normal;
-      color: #555;
-    }
-    .header .subtitle {
-      font-size: 1em;
-      color: #888;
-      margin-top: 10px;
-    }
-    .main {
-      display: flex;
-      flex-wrap: wrap;
-      max-width: 900px;
-      margin: 30px auto;
-      gap: auto;
-    }
-    .photo {
-      flex: 1 1 220px;
-      min-width: 220px;
-      max-width: 300px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-    }
-    .photo img {
-      width: 220px;
-      height: 280px;
-      object-fit: cover;
-      border-radius: 10px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-    }
-    .intro {
-      flex: 2 1 350px;
-      min-width: 300px;
-    }
-    .intro p {
-      font-size: 1.1em;
-      line-height: 1.7;
-      margin-top: 0;
-    }
-    .section {
-      max-width: 900px;
-      margin: 0 auto 0 auto;
-      padding: 0 20px;
-    }
-    .section h3 {
-      font-size: 1.3em;
-      border-bottom: 2px solid #eee;
-      padding-bottom: 6px;
-      margin-bottom: 5px;
-      color: #333;
-    }
-    .section ul {
-      padding-left: 20px;
-    }
-    .section li {
-      margin-bottom: 10px;
-      font-size: 1em;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. TU Yue - CV</title>
+    <style>
+        body {
+            font-family: "Times New Roman", Times, serif;
+            line-height: 1.5;
+            color: #000;
+            margin: 0;
+            background-color: #e5e5e5;
+        }
+        .page {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 40px 20px;
+            background-color: #fff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+        .header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 100px;
+            margin-bottom: 20px;
+        }
+        .header-info {
+            flex: 0 1 auto;
+            text-align: center;
+        }
+        .header-info h1 {
+            margin: 0 0 10px 0;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .header-info p {
+            margin: 3px 0;
+            font-size: 15px;
+        }
+        .photo-placeholder {
+            width: 120px;
+            height: 160px;
+            background-color: #f0f0f0;
+            border: 1px dashed #999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 14px;
+            margin-left: 0;
+        }
+        .photo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .section-title {
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-bottom: 1.5px solid #000;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            padding-bottom: 3px;
+        }
+        .entry-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+        .entry-subheader {
+            display: flex;
+            justify-content: space-between;
+            font-style: italic;
+            margin-bottom: 5px;
+        }
+        .bullet-list {
+            margin: 5px 0 15px 0;
+            padding-left: 20px;
+        }
+        .bullet-list li {
+            margin-bottom: 5px;
+            text-align: justify;
+        }
+        .pub-list {
+            list-style-type: none;
+            padding-left: 0;
+            margin-top: 5px;
+        }
+        .pub-list li {
+            margin-bottom: 8px;
+            text-align: justify;
+        }
+        .table-education {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+        .table-education td {
+            vertical-align: top;
+            padding: 5px 0;
+        }
+        .table-education .col-date {
+            text-align: right;
+            white-space: nowrap;
+            width: 150px;
+            font-weight: bold;
+        }
+        .bold {
+            font-weight: bold;
+        }
+    </style>
 </head>
-<script>
-  function updateStyles() {
-    const width = window.innerWidth;
-    let bg;
-    let maxContentWidth;
-    if (width < 600) {
-      bg = '#fff';
-      maxContentWidth = '100%';
-    } else if (width < 900) {
-      bg = 'linear-gradient(to right, #f2f2f2 0%, #fff 10%, #fff 90%, #f2f2f2 100%)';
-      maxContentWidth = '98%';
-    } else {
-      bg = 'linear-gradient(to right, #f2f2f2 0%, #f2f2f2 15%, #fff 15%, #fff 85%, #f2f2f2 85%, #f2f2f2 100%)';
-      maxContentWidth = '900px';
-    }
-    document.body.style.background = bg;
-    const wrappers = document.querySelectorAll('.content-wrapper, .main, .section');
-    wrappers.forEach(el => {
-      el.style.maxWidth = maxContentWidth;
-    });
-  }
-  window.addEventListener('resize', updateStyles);
-  window.addEventListener('DOMContentLoaded', updateStyles);
-</script>
 <body>
-  <style>
-    body, .header h1, .header h2, .header .subtitle, .main, .intro, .section, .section h3, .section ul, .section li {
-      font-family: 'Times New Roman', Times, serif !important;
-    }
-  </style>
-  <div class="header">
-    <h1 style="font-family: Times New Roman, Times, serif;">
-      Tu Yue(<span style="font-family: 'KaiTi', '楷体', STKaiti, serif;">涂悦</span>)
-    </h1>
-    <div class="subtitle" style="color: #222;">The Hong Kong Polytechnic University (PolyU), Hung Hom, Kowloon, Hong Kong</div>
-    <div class="subtitle" style="color: #222;">
-      yue-ty.tu@polyu.edu.hk; [
-      <a href="https://scholar.google.com/citations?user=2qisAQIAAAAJ&hl=en" target="_blank" style="color: #f09f9f; text-decoration: underline;">Google Scholar</a>
-      ]; [
-      <a href="https://github.com/tuyue0416" target="_blank" style="color: #f09f9f; text-decoration: underline;">Github</a>
-      ]
+    <div class="page">
+        <div class="header">
+        <div class="header-info">
+            <h1>Dr. TU Yue</h1>
+            <p><span class="bold">Postdoctoral fellow</span></p>
+            <p>The Hong Kong Polytechnic University </p>
+            <p>Email: ty15909885728@gmail.com </p>
+            <p>Phone: (86) 159 0988 5728; (852) 6738 4437 </p>
+            <p>Google Scholar | Personal Website </p>
+        </div>
+        <div class="photo-placeholder">
+            <img src="personnal_photo.jpg" alt="Portrait photo">
+        </div>
     </div>
-  </div>
-  <div class="main">
-    <div class="photo">
-      <img src="your-photo.jpg" alt="Tu Yue's Life Photo">
+
+        <div class="section-title">ACADEMIC APPOINTMENTS</div>
+    
+    <div class="entry-header">
+        <span>Postdoctoral Fellow</span>
+        <span>06/2024-present</span>
     </div>
-    <div class="intro">
-      <p>Dr. Tu is a postdoctoral researcher in the Department of Health Technology and Informatics at The Hong Kong Polytechnic University, supervised by Prof. Weixiong Zhang. He earned his Ph.D. in Computer Application Technology from Northeastern University. His research focuses on AI-driven medical image analysis for the diagnosis and prognosis of brain disorders, particularly Alzheimer’s disease and depression. He has extensive experience in functional and structural MRI analysis, computer-aided diagnosis, biomarker discovery, and neural network optimization.</p>
+    <div class="entry-subheader">
+        <span>Department of Health Technology and Informatics, The Hong Kong Polytechnic University </span>
+        <span>Hong Kong, China </span>
     </div>
-    <div class="intro" style="margin-left: 30px;">
-      <p>During his Ph.D., Dr. Tu conducted research on neurodegenerative diseases, developing algorithms for complex medical data mining and multimodal brain imaging reconstruction. His current work integrates deep learning, pattern recognition, and multi-omics data with multimodal neuroimaging to enhance early detection, characterize disease progression, and uncover the neurological mechanisms underlying mental disorders, with the overarching aim of advancing precision medicine through translational neuroscience.</p>
-    </div>
-    <div class="section" style="margin-bottom: 0;">
-    <h3 style="color: #0d0c0c; font-weight: bold;">Publications</h3>
-    <ul>
-      <li>Tu Y, Lin S, Qiao J, Hao K, and Zhuang Y. A novel dual-branch Alzheimer’s disease diagnostic model based on distinguishing atrophic patch localization[J]. <i>Applied Intelligence</i>, 2024, 54 (19): 9067-9087. (IF=5.3) </li>
-      <li>Tu Y, Lin S, Qiao J, Zhuang Y, Wang Z, and Wang D. Multimodal fusion diagnosis of Alzheimer’s disease based on FDG-PET generation[J]. <i>Biomedical Signal Processing and Control</i>, 2024, 89: 105709. (IF=5.1)</li>
-      <li>Tu Y, Lin S, Qiao J, Zhang P, and Hao K. Diagnosis of Alzheimer’s Disease Based on Accelerated Mirror Descent Optimization and a Three-Dimensional Aggregated Residual Network[J]. <i>Sensors</i>, 2023, 23(21): 8708. (IF=3.9)</li>
-      <li>Tu Y, Lin S, Qiao J, Zhang P, and Zhuang Y. Alzheimer’s disease diagnosis via multimodal feature fusion[J].<i> Computers in Biology and Medicine</i>, 2022, 148: 105901. (IF=7.7)</li>
-      <li>Tu Y, Lin S, Qiao J, and Liu B. Deep traffic congestion prediction model based on road segment grouping[J].<i>Applied Intelligence</i>, 2021, 51: 8519-8541. (IF=5.3)</li>
-      <li>Li S, Lin S, Tu Y, Qiao J, and Hao K. Unified Multi-protocol MRI for Alzheimer’s Disease Diagnosis: Dual-decoder Adversarial Autoencoder and Ensemble Residual Shrinkage Attention Network[J]. <i>Biomedical Signal Processing and Control</i>, 2025, 105: 107660. (IF=5.1)</li>
-      <li>Hao K, Lin S, Qiao J, and Tu Y. A generalized pooling for brain tumor segmentation[J]. <i>IEEE Access</i>, 2021, 9: 159283-159290. (IF=3.9)</li>
-      <li>Zhang P, Lin S, Qiao J, and Tu Y. Diagnosis of Alzheimer’s disease with ensemble learning classifier and 3D convolutional neural network[J]. <i>Sensors</i>, 2021, 21(22): 7634. (IF=3.9)</li>
-      <li>Lin S, Li C, Qiao J, and Tu Y. A Deep Learning Object Tracking Method Based on Feature Map Segmentation and Adaptive Fusion: China, CN112330719A[P], 2021.05.</li>
-      <li>Lin S, Cui C, Qiao J, Tu Y, and Zhang Z. A Time-Aware Movie Recommendation Method based on Fitting Structural Rating Prediction Functions: China, CN111125428B[P], 2021.11.</li>
+    <ul class="bullet-list">
+        <li>Led the neuroimaging component of a Hong Kong Government (RGC STG) funded project, managing rodent modeling, behavioral assays, MRI acquisition, and cross-species multi-omics data analysis. </li>
+        <li>Supervised two Ph.D. students and several research assistants, providing guidance on experimental execution, data interpretation, and manuscript preparation. </li>
     </ul>
+
+    <div class="entry-header">
+        <span>Lecturer (Trainee)</span>
+        <span>04/2024-06/2024</span>
     </div>
-  <div class="section" style="margin-bottom: 0;">
-    <h3 style="color: #0d0c0c; font-weight: bold;">Projects</h3>
-    <ul>
-      <li>Assistant for graduate courses “Deep Learning” (Year 2018) and “Parallel Programming” (Years 2021, 2023), responsible for overseeing student assignments and related tasks.</li>
-      <li>Undergraduate course assistant for “Operating Systems” (Years 2021, 2023), responsible for managing student assignments, laboratory reports, and grading examinations..</li>
-      <li>Assisted in code examination during undergraduate and graduate thesis defenses for expert reviewers. (Years 2021~2023).</li>
+    <div class="entry-subheader">
+        <span>College of Instrument Science and Opto-electronic Engineering, Beijing Information Science and Technology University </span>
+        <span>Beijing, China </span>
+    </div>
+    <ul class="bullet-list">
+        <li>Provided academic mentorship to Ph.D. students on dissertation writing and actively participated in team discussions regarding AI algorithm development. </li>
     </ul>
-  </div>
-  <div class="section" style="margin-bottom: 0;">
-    <h3 style="color: #0d0c0c; font-weight: bold;" >Peer review for journals</h3>
-    <ul>
-      <li>Contributed as a peer reviewer for several international academic journals, including <i>Biomedical Signal Processing and Control</i>, <i>IEEE Access</i>, <i>Frontiers in Computer Science</i>, <i>Journal of Electronic Imaging</i>, <i>Clinical Medicine</i>, <i>Journal of Clinical Nephrology</i> and <i>American Journal of Biomedical and Research</i>, with a cumulative review count of several dozen manuscripts</li>
+
+    <div class="section-title">EDUCATION </div>
+    <table class="table-education">
+        <tr>
+            <td>
+                <span class="bold">Ph.D. in Computer Application Technology</span> <br>
+                School of Computer Science and Engineering, Northeastern University (985) <br>
+                Advisor: Prof. QIAO Jianzhong and Prof. LIN Shukuan <br>
+                Dissertation: Research on Computer-Aided Diagnosis of Alzheimer's Disease driven by Multi-source Neuroimaging Data
+            </td>
+            <td class="col-date">09/2019-04/2024 </td>
+        </tr>
+        <tr>
+            <td>
+                <span class="bold">M.S. in Computer Software and Theory</span> <br>
+                School of Computer Science and Engineering, Northeastern University (985) <br>
+                Advisor: Prof. LIN Shukuan <br>
+                Thesis: Research on CNN Traffic Congestion Prediction Model based on Road Segment Grouping
+            </td>
+            <td class="col-date">09/2016-07/2019 </td>
+        </tr>
+        <tr>
+            <td>
+                <span class="bold">B.Econ. in Industrial and Business Management (Second Bachelor's degree)</span> <br>
+                School of Business Administration, Northeastern University (985) <br>
+                Advisor: Prof. ZHOU Yuliang
+            </td>
+            <td class="col-date">03/2013-12/2016 </td>
+        </tr>
+        <tr>
+            <td>
+                <span class="bold">B.Eng. in Computer Science and Technology</span> <br>
+                School of Information Science and Engineering, Northeastern University (985) <br>
+                Advisor: Prof. LIN Shukuan
+            </td>
+            <td class="col-date">08/2012-07/2016 </td>
+        </tr>
+    </table>
+
+    <div class="section-title">PUBLICATIONS</div>
+    <p class="bold">First author:</p>
+    <ul class="pub-list">
+        <li>1. <span class="bold">Tu Y</span>, Lin S, Qiao J, Hao K, and Zhuang Y. A novel dual-branch Alzheimer's disease diagnostic model based on distinguishing atrophic patch localization: T. Yue et al[J].Applied Intelligence, 2024, 54(19): 9067-9087. (SCI Q2, IF=5.3)</li>
+        <li>2. <span class="bold">Tu Y</span>, Lin S, Qiao J, Zhuang Y, Wang Z, and Wang D. Multimodal fusion diagnosis of Alzheimer's disease based on FDG-PET generation [J].Biomedical Signal Processing and Control, 2024, 89: 105709. (SCI Q2, IF=5.1)</li>
+        <li>3. <span class="bold">Tu Y</span>, Lin S, Qiao J, Zhang P, and Hao K. Diagnosis of Alzheimer's Disease Based on Accelerated Mirror Descent Optimization and a Three-Dimensional Aggregated Residual Network [J].Sensors, 2023, 23(21): 8708. (SCI Q2, IF=3.9)</li>
+        <li>4. <span class="bold">Tu Y</span>, Lin S, Qiao J, Zhang P, and Zhuang Y. Alzheimer's disease diagnosis via multimodal feature fusion[J].Computers in Biology and Medicine, 2022, 148: 105901. (SCI Q1, IF=7.7)</li>
+        <li>5. <span class="bold">Tu Y</span>, Lin S, Qiao J, and Liu B. Deep traffic congestion prediction model based on road segment grouping[J].Applied Intelligence, 2021, 51: 8519-8541. (SCI Q2, IF=5.3)</li>
+        <li>6. <span class="bold">Tu Y</span>, Hao K, Wang F, Qiu S, and Zhang W. Circuit-Specific Resting-State fMRI Signatures for Stratifying First-Episode Major Depressive Disorder and Predicting Recurrence Risk[J].bioRxiv, 2026: 2026.01. 26.701909. (submitted to IEEE Transactions on Affective Computing, major revision)</li>
+        <li>7. <span class="bold">Tu Y</span>, Fu Q, Li Y, et al. Multimodal Behavior Scoring quantifies depression-like severity across chronic stress models and identifies stress-resilient mice[J].bioRxiv, 2026: 2026.01. 26.701905. (submitted to Brain and Behavior, under review)</li>
     </ul>
-  </div>
+
+    <p class="bold">Co-author:</p>
+    <ul class="pub-list">
+        <li>1. Li S, Lin S, <span class="bold">Tu Y</span>, Qiao J, and Xiao S. Unified multi-protocol MRI for Alzheimer's disease diagnosis: Dual-decoder adversarial autoencoder and ensemble residual shrinkage attention network [J].Biomedical Signal Processing and Control, 2025, 105: 107660. (SCI Q2, IF=5.1)</li>
+        <li>2. Hao K, Lin S, Qiao J, and <span class="bold">Tu Y</span>. A generalized pooling for brain tumor segmentation[J].IEEE Access, 2021, 9: 159283-159290. (SCI Q2, IF=3.9)</li>
+        <li>3. Zhang P, Lin S, Qiao J, and <span class="bold">Tu Y</span>. Diagnosis of Alzheimer's disease with ensemble learning classifier and 3D convolutional neural network[J].Sensors, 2021, 21(22): 7634. (SCI Q2, IF=3.9)</li>
+        <li>4. Lin S, Li C, Qiao J, and <span class="bold">Tu Y</span>. A Deep Learning Object Tracking Method Based on Feature Map Segmentation and Adaptive Fusion: China, CN112330719A[P], 2021.05.</li>
+        <li>5. Lin S, Cui C, Qiao J, <span class="bold">Tu Y</span>, and Zhang Z. A Time-Aware Movie Recommendation Method based on Fitting Structural Rating Prediction Functions: China, CN111125428B[P], 2021.11.</li>
+    </ul>
+
+    <p class="bold">On-going articles:</p>
+    <ul class="pub-list">
+        <li>1. <span class="bold">Tu Y</span>, Hao K. An Efficient Mirror Descent Optimization for Alzheimer's Disease Diagnosis. (submitted to Scientific Reports, under review)</li>
+        <li>2. <span class="bold">Tu Y</span>, Zeng X, Sun C, Deng J, Fu Q, Li Y, Wang Y, Chen J, Di D, Li HY, Qiu S, Zhang W. A multiscale functional connectome atlas of depression-like states reveals susceptibility and resilience signatures across mouse models. (in preparation)</li>
+    </ul>
+
+    <div class="section-title">RESEARCH INTERESTS</div>
+    <ul class="bullet-list">
+        <li><span class="bold">Medical Image Computing & AI:</span> Deep Learning-based Image Segmentation & Generation, Multi-modal Computer-Aided Diagnosis (MRI/PET), Neural Network Optimization</li>
+        <li><span class="bold">Computational Neuroscience & Psychiatry:</span> Cross-species Neuroimaging (Human & Rodent), Psychiatric Subtyping (Depression & Alzheimer's Disease), Multi-omics Integration</li>
+        <li><span class="bold">Translational Brain Research:</span> Rodent Modeling & Behavioral Assays, Small-animal MRI (SMRI/fMRI/dMRI) Data Processing & Analysis</li>
+    </ul>
+
+    <div class="section-title">RESEARCH GRANTS (Participant)</div>
+    <ul class="bullet-list">
+        <li><span class="bold">Project:</span> Integrated innovative artificial intelligence, genomics, and biomedical technologies in healthcare: Objective diagnosis, personalized therapy, and determining the etiology of major mental disorders<br>
+        <span class="bold">Scheme:</span> RGC Strategic Topic Grant (STG) <br>
+        <span class="bold">Source:</span> Hong Kong Research Grants Council Theme-based Research Scheme<br>
+        <span class="bold">Funding Amount:</span> HKD 37,326,000 | <span class="bold">Duration:</span> Jan 2024-Dec 2028. </li>
+        
+        <li><span class="bold">Project:</span> Subtyping and diagnosis of schizophrenia by systems-biology analytics<br>
+        <span class="bold">Scheme:</span> Health and Medical Research Fund (HMRF) <br>
+        <span class="bold">Source:</span> Food and Health Bureau, HKSAR Government <br>
+        <span class="bold">Funding Amount:</span> HKD 1,420,000 | <span class="bold">Duration:</span> Jun 2023-May 2026. </li>
+        
+        <li><span class="bold">Project:</span> Research on Neural Morphological Perception Computing in Brain-inspired System<br>
+        <span class="bold">Scheme:</span> Key Program of Liaoning Provincial Natural Science Foundation <br>
+        <span class="bold">Source:</span> Liaoning Provincial Government Fiscal Funds <br>
+        <span class="bold">Funding Amount:</span> RMB 1,000,000 | <span class="bold">Duration:</span> Jan 2021-Dec 2023. </li>
+        
+        <li><span class="bold">Project:</span> Research on Pattern Recognition Algorithms <br>
+        <span class="bold">Scheme:</span> Corporate Collaboration Project <br>
+        <span class="bold">Funding Amount:</span> RMB 600,000 | <span class="bold">Duration:</span> Jan 2018-Dec 2022. </li>
+        
+        <li><span class="bold">Project:</span> Research on Uncertainty-Aware Situation Perception Computing for the Internet of Things<br>
+        <span class="bold">Scheme:</span> General Program of National Natural Science Foundation of China <br>
+        <span class="bold">Source:</span> National Natural Science Foundation of China (NSFC) <br>
+        <span class="bold">Funding Amount:</span> RMB 800,000 | <span class="bold">Duration:</span> Jan 2013-Dec 2016. </li>
+    </ul>
+
+    <div class="section-title">SKILLS</div>
+    <ul class="bullet-list">
+        <li><span class="bold">Deep Learning & Medical Image Computing:</span> Proficient in Python and C/C++, with extensive experience utilizing PyTorch and TensorFlow. Strong expertise in developing deep learning models for medical image segmentation, generation, and computer-aided diagnosis (CAD). Solid background in neural network optimization algorithms and complex healthcare data mining.</li>
+        <li><span class="bold">Neuroimaging Analysis & Multi-omics:</span> Advanced proficiency in neuroimage processing pipelines using SPM, FSL, DPABI, FreeSurfer, and ITK-SNAP. Experienced in handling multi-modal MRI data (sMRI/fMRI/dMRI) across both human and small-animal cohorts. Familiar with cross-species brain mapping and multi-omics data integration.</li>
+        <li><span class="bold">Wet Lab & Animal Models:</span> Hands-on experience in translational neuroscience research. Skilled in rodent disease modeling, behavioral assays, and small-animal MRI acquisition. Competent in bridging wet-lab experimental design with computational data analysis.</li>
+        <li><span class="bold">Statistical Analysis & Scientific Visualization:</span> Adept at medical statistical analysis using SPSS and MATLAB. Proficient in creating high-quality graphical representations and figures for academic publications using GraphPad Prism, Gnuplot, Adobe Photoshop, and Visio.</li>
+        <li><span class="bold">Scientific Communication & Publication:</span> Highly proficient in LaTeX for professional manuscript typesetting. Extensive experience in independently drafting scholarly articles and preparing peer-reviewed submissions.</li>
+        <li><span class="bold">Academic Leadership & Research Administration:</span> Proven track record of mentoring Ph.D. and Master's students and undergraduates through the complete lifecycle of thesis writing and project execution. Experienced in supporting Principal Investigators with grant proposal development, financial budgeting, and project management.</li>
+    </ul>
+
+    <div class="section-title">TEACHING EXPERIENCE</div>
+    <p class="bold">Course Instruction</p>
+    <ul class="bullet-list">
+        <li><span class="bold">Graduate & Undergraduate Teaching:</span> Served as Teaching Assistant for advanced graduate courses ("Deep Learning", "Parallel Programming") and undergraduate core courses ("Operating Systems"). Responsibilities included designing assignment frameworks, facilitating laboratory sessions, evaluating lab reports, and administering examinations.</li>
+        <li><span class="bold">Thesis Defense Committee Member:</span> Acted as an expert reviewer and code examiner during undergraduate and graduate thesis defenses (2021-2023), ensuring the technical rigor and reproducibility of student research projects.</li>
+    </ul>
+
+    <p class="bold">Student Mentoring</p>
+    <ul class="bullet-list">
+        <li><span class="bold">Postdoctoral Mentorship (PolyU):</span> Provided comprehensive guidance to 2 Ph.D. students and 2 Research Assistants on experimental design, neuroimaging data analysis, and academic writing within cross-species brain mapping research. Additionally, advised coursework-based Master's students (Medical Data Science) on translating clinical problems into computational Al models.</li>
+        <li><span class="bold">Master's Thesis Supervision:</span> Co-supervised over 10 Master's students through the complete lifecycle of thesis completion, including proposal defense, literature review, midterm evaluation, and final revisions. Successfully mentored a student whose graduation project was awarded the "School's Outstanding Thesis Award" in 2022.</li>
+        <li><span class="bold">Undergraduate Research Guidance:</span> Directed over 5 undergraduate capstone projects and innovation training programs (2019-2023). Provided hands-on support in system design, algorithm implementation, and troubleshooting programming issues.</li>
+        <li><span class="bold">Research Training Seminars:</span> Designed and delivered three consecutive years of foundational research training seminars (2021-2023) for incoming graduate students, equipping them with essential skills in academic literature synthesis and scientific methodology.</li>
+    </ul>
+
+    <div class="section-title">SERVICE & OUTREACH</div>
+    <p class="bold">Academic Service (Peer Review)</p>
+    <ul class="bullet-list">
+        <li><span class="bold">Active Peer Reviewer:</span> Regularly contribute to the academic community by reviewing manuscripts for several international journals, including Biomedical Signal Processing and Control, IEEE Access, Frontiers in Computer Science, Journal of Electronic Imaging, Clinical Medicine, Journal of Clinical Nephrology, American Journal of Biomedical Research and etc., with a cumulative review count of over 30 manuscripts.</li>
+    </ul>
+
+    <p class="bold">Departmental & Professional Service</p>
+    <ul class="bullet-list">
+        <li><span class="bold">Graduate Admissions:</span> Served as an interviewer for Master's degree candidates, evaluating applicants' academic potential and research alignment with the department.</li>
+        <li><span class="bold">Career Development Support:</span> Actively facilitated industry-academia connections during university job fairs, assisting students in bridging the gap between academic training and professional employment.</li>
+    </ul>
+
+    <p class="bold">Community Outreach & Public Engagement</p>
+    <ul class="bullet-list">
+        <li><span class="bold">Public Health Volunteering:</span> Dedicated over 40 hours to community service initiatives (2021-2023). During the 2022 pandemic, volunteered on the frontlines to provide essential life assistance and support services to vulnerable populations in need.</li>
+    </ul>
+
+    <div class="section-title">AWARDS</div>
+    <ul class="bullet-list">
+        <li>First-Class Doctoral Scholarship, Northeastern University, 2021.</li>
+        <li>Second-Class Doctoral Scholarship (2x), Northeastern University, 2019,2020.</li>
+        <li>Outstanding Graduation Thesis Award, Northeastern University, 2019.</li>
+        <li>First-Class Master's Scholarship, Northeastern University, 2017.</li>
+        <li>Second-Class Master's Scholarship, Northeastern University, 2016.</li>
+        <li>First-Class Undergraduate Scholarship, Northeastern University, 2014.</li>
+        <li>Second-Class Undergraduate Scholarship, Northeastern University, 2015.</li>
+        <li>Third-Class Undergraduate Scholarship (2x), Northeastern University, 2012,2013.</li>
+    </ul>
+
+    </div>
+
 </body>
 </html>
